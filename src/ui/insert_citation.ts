@@ -11,7 +11,6 @@ import { ensureMount, ensureStyleElement, loadCodexAndVue, registerCodexComponen
 import styles from './insert_citation.css';
 import TEMPLATE from './insert_citation.template.vue';
 
-type VueModule = { createMwApp: (options: unknown) => VueApp };
 type VueApp = { mount: (selector: string) => unknown; component?: (name: string, value: unknown) => VueApp };
 
 type DefaultRowSpec = { kind: 'param'; name: string } | { kind: 'author'; mode?: 'split' | 'single' };
@@ -1388,7 +1387,7 @@ export async function openInsertCitationDialog(templateName: string, target?: In
 		template: TEMPLATE
 	};
 
-	const app = (Vue as VueModule).createMwApp(appOptions);
+	const app = Vue.createMwApp(appOptions);
 	registerCodexComponents(app, Codex);
 	mountedApp = app;
 	mountedRoot = app.mount(`#${MOUNT_ID}`);
