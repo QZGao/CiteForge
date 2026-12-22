@@ -5,7 +5,6 @@ import { MessageKey, MessageParams, t } from '../i18n';
 import styles from './extract_citations.css';
 import TEMPLATE from './extract_citations.template.vue';
 
-type VueModule = { createMwApp: (options: unknown) => VueApp };
 type VueApp = { mount: (selector: string) => unknown; component?: (name: string, value: unknown) => VueApp };
 
 type ExtractCitationsState = {
@@ -142,7 +141,7 @@ export async function openExtractCitationsDialog(refs: Reference[]): Promise<voi
 		template: TEMPLATE
 	};
 
-	const app = (Vue as VueModule).createMwApp(appOptions);
+	const app = Vue.createMwApp(appOptions);
 	registerCodexComponents(app, Codex);
 	mountedApp = app;
 	mountedRoot = app.mount(`#${MOUNT_ID}`);
